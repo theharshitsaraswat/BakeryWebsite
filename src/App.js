@@ -1,24 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './Component/Navbar';
+import Footer from './Component/Footer';
+import SplashScreen from './Component/SplashScreen';
+import FloatingWhatsApp from './Component/FloatingWhatsApp';
+import Home from './Pages/Home';
+import Cakes from './Pages/Cakes';
+import ProductCard from './Component/ProductCard';
+import About from './Pages/About';
+import Contact from './Pages/Contact';
+import ScrollToTop from "./Component/ScrollToTop"; 
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
+      <Router>
+        <ScrollToTop />
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/cakes" element={<Cakes />} />
+          <Route path="/product/:id" element={<ProductCard />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+        <FloatingWhatsApp />
+        <Footer />
+      </Router>
+    </>
   );
 }
 

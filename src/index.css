@@ -7,6 +7,34 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+:root {
+  --primary-brown: #4A2E1B;
+  --secondary-gold: #C89B3C;
+  --bg-cream: #FBF6EE;
+  --card-bg: #FFFFFF;
+  --text-muted: #6C5B51;
+  --whatsapp-green: #25D366;
+  --font-main: 'Poppins', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--primary-brown);
+  font-family: var(--font-main);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;

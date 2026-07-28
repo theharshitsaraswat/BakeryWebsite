@@ -1,0 +1,118 @@
+.navbar {
+  background: var(--card-bg);
+  box-shadow: 0 2px 10px rgba(74, 46, 27, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+}
+
+.nav-logo img {
+  height: 55px;
+  object-fit: contain;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+.nav-brand-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-brown);
+  letter-spacing: 1px;
+}
+
+.nav-brand-text span {
+  color: var(--secondary-gold);
+}
+
+.nav-menu a {
+  font-weight: 500;
+  color: var(--primary-brown);
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--secondary-gold);
+}
+
+/* ===========================
+   Responsive Navbar
+=========================== */
+
+@media (max-width: 992px) {
+  .nav-container {
+    padding: 12px 18px;
+  }
+
+  .nav-menu {
+    gap: 22px;
+  }
+
+  .nav-brand-text {
+    font-size: 1.6rem;
+  }
+
+  .nav-logo img {
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .nav-brand-text {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .nav-logo img {
+    height: 45px;
+  }
+
+  .nav-menu a {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 12px;
+  }
+
+  .nav-brand-text {
+    font-size: 1.3rem;
+  }
+
+  .nav-logo img {
+    height: 40px;
+  }
+
+  .nav-menu {
+    gap: 12px;
+  }
+
+  .nav-menu a {
+    font-size: 0.9rem;
+  }
+}
