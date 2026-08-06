@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import axios from "axios";
 import "./Contact.css";
 
 const container = {
@@ -38,11 +39,34 @@ const floating = {
 };
 
 const Contact = () => {
+  // API State
+  const [contactData, setContactData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // Form State
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     message: "",
   });
+
+  // Fetch Contact Data from API
+  useEffect(() => {
+    const fetchContactInfo = async () => {
+      try {
+        const res = await axios.get("https://bakery-api-jxwt.onrender.com/api/contact/public");
+        if (res.data.success) {
+          setContactData(res.data.data);
+        }
+      } catch (error) {
+        console.error("Error fetching contact data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchContactInfo();
+  }, []);
 
   const handleInputChange = (e) => {
     setFormData({
@@ -51,22 +75,45 @@ const Contact = () => {
     });
   };
 
+  // Safe Fallback Data (Taki API fail hone par layout break na ho)
+  const data = contactData || {
+    whatsappNumber: "+919529054300",
+    whatsappDescription: "Hello Kirti Bakers!",
+    phoneNumber: "+919529054300",
+    instagramUrl: "https://www.instagram.com/shree_arihant_bakers",
+    instagramUsername: "@shree_arihant_bakers",
+    workingDays: "Mon - Sun",
+    openingTime: "09:00",
+    closingTime: "22:00",
+  };
+
+  // Time Formatter (e.g. 09:00 -> 9:00 AM)
+  const formatTime = (timeStr) => {
+    if (!timeStr) return "";
+    const [hours, minutes] = timeStr.split(':');
+    let h = parseInt(hours, 10);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${h}:${minutes} ${ampm}`;
+  };
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
 
-    const text = `Hello Kirti Bakers,
-
-Name: ${formData.name}
-
-Phone: ${formData.phone}
-
-Message: ${formData.message}`;
+    const text = `Hello Kirti Bakers,\n\nName: ${formData.name}\n\nPhone: ${formData.phone}\n\nMessage: ${formData.message}`;
+    
+    // Automatically use the dynamic WhatsApp number
+    const waNum = data.whatsappNumber.replace(/[^0-9]/g, "");
 
     window.open(
-      `https://wa.me/919529054300?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`,
       "_blank"
     );
   };
+
+  if (loading) {
+    return <div style={{ textAlign: "center", padding: "100px 20px" }}>Loading Contact Details...</div>;
+  }
 
   return (
     <motion.div
@@ -121,7 +168,7 @@ Message: ${formData.message}`;
               boxShadow: "0 20px 40px rgba(0,0,0,.15)",
             }}
             whileTap={{ scale: .95 }}
-            href="https://wa.me/919529054300?text=Hello%20Kirti%20Bakers!"
+            href={`https://wa.me/${data.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(data.whatsappDescription)}`}
             target="_blank"
             rel="noreferrer"
             className="contact-card wa-card"
@@ -158,7 +205,7 @@ Message: ${formData.message}`;
               boxShadow: "0 20px 40px rgba(0,0,0,.15)",
             }}
             whileTap={{ scale: .95 }}
-            href="tel:+919529054300"
+            href={`tel:${data.phoneNumber.replace(/[^0-9+]/g, "")}`}
             className="contact-card call-card"
           >
 
@@ -174,7 +221,7 @@ Message: ${formData.message}`;
 
             <h3>Call Us Direct</h3>
 
-            <p>+91 9529054300</p>
+            <p>{data.phoneNumber}</p>
 
             <span className="card-action">
               Call Now →
@@ -191,7 +238,7 @@ Message: ${formData.message}`;
               boxShadow: "0 20px 40px rgba(0,0,0,.15)",
             }}
             whileTap={{ scale: .95 }}
-            href="https://www.instagram.com/shree_arihant_bakers"
+            href={data.instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="contact-card insta-card"
@@ -212,7 +259,7 @@ Message: ${formData.message}`;
 
             <h3>Follow on Instagram</h3>
 
-            <p>@shree_arihant_bakers</p>
+            <p>{data.instagramUsername}</p>
 
             <span className="card-action">
               Visit Profile →
@@ -245,16 +292,24 @@ Message: ${formData.message}`;
 
             <h3>Baking Hours</h3>
 
-            <p>Mon - Sun: 9:00 AM - 10:00 PM</p>
+            <p>{data.workingDays}: {formatTime(data.openingTime)} - {formatTime(data.closingTime)}</p>
 
-            <span className="card-status">
-              Open Today
+            {/* DYNAMIC OPEN/CLOSE STATUS */}
+            <span 
+              className="card-status" 
+              style={{ 
+                background: data.isClosedToday ? '#ffe6e6' : '#e6ffed', 
+                color: data.isClosedToday ? '#d32f2f' : '#28a745' 
+              }}
+            >
+              {data.isClosedToday ? 'Closed Today' : 'Open Today'}
             </span>
 
           </motion.div>
 
         </motion.section>
-                {/* Inquiry Form */}
+        
+        {/* Inquiry Form */}
 
         <motion.section
           className="inquiry-form-section"

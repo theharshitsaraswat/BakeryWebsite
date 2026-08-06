@@ -1,0 +1,90 @@
+.welcome-popup-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Highest z-index to block everything */
+  backdrop-filter: blur(5px);
+}
+
+.welcome-popup-box {
+  background: #fff;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  text-align: left;
+}
+
+.popup-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.popup-header h2 {
+  color: var(--primary-brown, #4A2E1B);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.popup-header p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.welcome-form .form-group {
+  margin-bottom: 15px;
+}
+
+.welcome-form .form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.welcome-form .form-row .form-group {
+  flex: 1;
+}
+
+.welcome-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4A2E1B;
+  margin-bottom: 5px;
+}
+
+.welcome-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.welcome-form input:focus {
+  outline: none;
+  border-color: var(--secondary-gold, #C89B3C);
+}
+
+.unlock-btn {
+  width: 100%;
+  background-color: var(--secondary-gold, #C89B3C);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.unlock-btn:hover {
+  background-color: var(--primary-brown, #4A2E1B);
+}

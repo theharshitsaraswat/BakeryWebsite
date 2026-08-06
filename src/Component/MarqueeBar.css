@@ -1,0 +1,26 @@
+.marquee-container {
+  background-color: var(--secondary-gold, #C89B3C);
+  color: #fff;
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1000;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: scrollMarquee 20s linear infinite;
+}
+
+.marquee-content span {
+  padding-right: 50px;
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}

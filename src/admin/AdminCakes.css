@@ -1,0 +1,423 @@
+.admin-cakes-container {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+}
+
+.admin-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-page-header h2 {
+  color: #4A2E1B;
+  font-size: 1.5rem;
+}
+
+.add-primary-btn {
+  background-color: #C89B3C;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s ease;
+}
+
+.add-primary-btn:hover {
+  background-color: #4A2E1B;
+}
+
+/* Table Styles */
+.admin-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.admin-table th {
+  background: #F9FAFB;
+  color: #4A2E1B;
+  font-weight: 600;
+}
+
+.table-thumbnail {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.available {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-badge.out-stock {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.table-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.icon-btn.edit { color: #1976d2; }
+.icon-btn.edit:hover { background: #e3f2fd; }
+.icon-btn.delete { color: #d32f2f; }
+.icon-btn.delete:hover { background: #ffebee; }
+
+/* Modal Styles */
+.admin-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.admin-modal-box {
+  background: #fff;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  padding: 25px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  color: #4A2E1B;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.admin-form .form-group {
+  margin-bottom: 18px;
+}
+
+.admin-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.admin-form input[type="text"], 
+.admin-form input[type="number"], 
+.admin-form select, 
+.admin-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.dynamic-weights-section {
+  background: #F9FAFB;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.weight-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.remove-weight-btn {
+  background: #ff4d4f;
+  color: #fff;
+  border: none;
+  padding: 0 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.add-weight-btn {
+  background: transparent;
+  color: #1976d2;
+  border: 1px dashed #1976d2;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.cancel-btn, .save-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #f4f4f4;
+  border: none;
+  color: #555;
+}
+
+.save-btn {
+  background: #4A2E1B;
+  color: #fff;
+  border: none;
+}
+
+/* ==========================================
+   Admin Cakes Responsive
+========================================== */
+
+@media (max-width: 992px){
+
+    .admin-cakes-container{
+        padding:20px;
+    }
+
+    .admin-page-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .admin-page-header h2{
+        font-size:24px;
+    }
+
+    .add-primary-btn{
+        width:100%;
+        justify-content:center;
+    }
+
+    .admin-modal-box{
+        width:95%;
+        padding:20px;
+    }
+
+    .form-grid-2{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+/* ========================================== */
+
+@media (max-width:768px){
+
+    .admin-cakes-container{
+        padding:15px;
+        border-radius:10px;
+    }
+
+    .admin-page-header{
+        gap:12px;
+        margin-bottom:20px;
+    }
+
+    .admin-page-header h2{
+        font-size:21px;
+    }
+
+    .add-primary-btn{
+        padding:12px;
+        font-size:15px;
+    }
+
+    .admin-table-wrapper{
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .admin-table{
+        min-width:700px;
+    }
+
+    .admin-table th,
+    .admin-table td{
+        padding:12px;
+        white-space:nowrap;
+        font-size:14px;
+    }
+
+    .table-thumbnail{
+        width:45px;
+        height:45px;
+    }
+
+    .status-badge{
+        font-size:12px;
+        padding:5px 10px;
+    }
+
+    .table-actions{
+        justify-content:center;
+    }
+
+    .icon-btn{
+        font-size:16px;
+    }
+
+    .admin-modal-overlay{
+        padding:15px;
+        align-items:flex-start;
+        overflow-y:auto;
+    }
+
+    .admin-modal-box{
+        width:100%;
+        max-width:100%;
+        margin:20px 0;
+        border-radius:10px;
+        padding:18px;
+    }
+
+    .modal-header h3{
+        font-size:20px;
+    }
+
+    .form-grid-2{
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    .weight-row{
+        flex-direction:column;
+    }
+
+    .remove-weight-btn{
+        width:100%;
+        height:42px;
+    }
+
+    .add-weight-btn{
+        padding:12px;
+    }
+
+    .modal-footer{
+        flex-direction:column-reverse;
+    }
+
+    .cancel-btn,
+    .save-btn{
+        width:100%;
+    }
+
+}
+
+
+/* ========================================== */
+
+@media (max-width:480px){
+
+    .admin-cakes-container{
+        padding:12px;
+    }
+
+    .admin-page-header h2{
+        font-size:18px;
+    }
+
+    .admin-table{
+        min-width:650px;
+    }
+
+    .admin-table th,
+    .admin-table td{
+        padding:10px;
+        font-size:13px;
+    }
+
+    .table-thumbnail{
+        width:40px;
+        height:40px;
+    }
+
+    .admin-modal-box{
+        padding:15px;
+    }
+
+    .modal-header h3{
+        font-size:18px;
+    }
+
+    .admin-form input,
+    .admin-form select,
+    .admin-form textarea{
+        font-size:14px;
+    }
+
+    .add-primary-btn{
+        font-size:14px;
+    }
+
+}

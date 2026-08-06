@@ -1,139 +1,132 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { motion } from "framer-motion";
 import ProductCard from "../Component/ProductCard";
 import "./Cakes.css";
 
-const dummyAllProducts = [
-  {
-    _id: "1",
-    name: "Chocolate Truffle",
-    price: 799,
-    weight: "1 KG",
-    category: "Birthday",
-    image:
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500",
-  },
-  {
-    _id: "2",
-    name: "Red Velvet Delight",
-    price: 899,
-    weight: "1 KG",
-    category: "Anniversary",
-    image:
-      "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=500",
-  },
-  {
-    _id: "3",
-    name: "Royal Tier Wedding Cake",
-    price: 2499,
-    weight: "3 KG",
-    category: "Wedding",
-    image:
-      "https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500",
-  },
-  {
-    _id: "4",
-    name: "Classic Pineapple",
-    price: 599,
-    weight: "1 KG",
-    category: "Birthday",
-    image:
-      "https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=500",
-  },
-];
-
-const containerVariants = {
+// Animation variants for Staggered Grid
+const container = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.12,
     },
   },
 };
 
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 50,
-  },
+const item = {
+  hidden: { opacity: 0, y: 30 },
   show: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.6,
-    },
+    transition: { duration: 0.6, ease: "easeOut" }
   },
 };
 
 const Cakes = () => {
+  const [cakes, setCakes] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [loading, setLoading] = useState(true);
 
-  const categories = ["All", "Birthday", "Wedding", "Anniversary"];
+  useEffect(() => {
+    // Axios se parallel API calls (Categories + Cakes)
+    const fetchData = async () => {
+      try {
+        const [categoriesRes, cakesRes] = await Promise.all([
+          axios.get("https://bakery-api-jxwt.onrender.com/api/public/categories"),
+          axios.get("https://bakery-api-jxwt.onrender.com/api/public/cakes"),
+        ]);
 
-  const filteredProducts =
-    selectedCategory === "All"
-      ? dummyAllProducts
-      : dummyAllProducts.filter(
-          (item) => item.category === selectedCategory
-        );
+        if (categoriesRes.data.success) {
+          setCategories(categoriesRes.data.data);
+        }
+        if (cakesRes.data.success) {
+          setCakes(cakesRes.data.data);
+        }
+        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // Filtering logic: API me category object populate ho raha hai, isliye cake.category?.categoryName check kar rahe hain
+  const filteredCakes = selectedCategory === "All"
+    ? cakes
+    : cakes.filter((cake) => cake.category?.categoryName === selectedCategory);
 
   return (
-    <div className="cakes-page-container">
-
+    <motion.div
+      className="cakes-page-container"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.7 }}
+    >
       <motion.h1
         className="page-title"
-        initial={{ opacity: 0, y: -40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5 }}
       >
         Our Cake Collection
       </motion.h1>
 
+      {/* Dynamic Category Tabs */}
       <motion.div
         className="category-tabs"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
       >
+        <button
+          className={`tab-btn ${selectedCategory === "All" ? "active" : ""}`}
+          onClick={() => setSelectedCategory("All")}
+        >
+          All
+        </button>
         {categories.map((cat) => (
-          <motion.button
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
-            key={cat}
-            className={`tab-btn ${
-              selectedCategory === cat ? "active" : ""
-            }`}
-            onClick={() => setSelectedCategory(cat)}
+          <button
+            key={cat._id}
+            className={`tab-btn ${selectedCategory === cat.categoryName ? "active" : ""}`}
+            onClick={() => setSelectedCategory(cat.categoryName)}
           >
-            {cat}
-          </motion.button>
+            {cat.categoryName}
+          </button>
         ))}
       </motion.div>
 
-      <AnimatePresence mode="wait">
+      {/* Product Grid */}
+      {loading ? (
+        <div style={{ textAlign: "center", marginTop: "50px", color: "#666" }}>
+          Loading fresh cakes...
+        </div>
+      ) : (
         <motion.div
-          key={selectedCategory}
           className="products-grid"
-          variants={containerVariants}
+          variants={container}
           initial="hidden"
           animate="show"
-          exit={{ opacity: 0 }}
         >
-          {filteredProducts.map((product) => (
-            <motion.div
-              key={product._id}
-              variants={itemVariants}
-              
-              viewport={{ once: true }}
-              initial="hidden"
-              whileInView="show"
-            >
-              <ProductCard product={product} />
-            </motion.div>
-          ))}
+          {filteredCakes.length > 0 ? (
+            filteredCakes.map((product) => (
+              <motion.div key={product._id} variants={item}>
+               {/* // Products Grid section ke andar: */}
+                <ProductCard product={product} />
+
+              </motion.div>
+            ))
+          ) : (
+            <p style={{ textAlign: "center", width: "100%", gridColumn: "1/-1", color: "#666" }}>
+              No cakes found for this category.
+            </p>
+          )}
         </motion.div>
-      </AnimatePresence>
-    </div>
+      )}
+    </motion.div>
   );
 };
 

@@ -8,7 +8,7 @@ const SplashScreen = ({ onFinish }) => {
     const timer = setTimeout(() => {
       setFadeOut(true);
       setTimeout(onFinish, 800); // Animation khatam hone ke baad hide karega
-    }, 2000); // 2 second tak dikhega
+    }, 3000); // 3 second tak dikhega
 
     return () => clearTimeout(timer);
   }, [onFinish]);

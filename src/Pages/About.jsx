@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { motion } from "framer-motion";
 import "./About.css";
 
@@ -27,6 +28,60 @@ const stagger = {
 };
 
 const About = () => {
+  const [aboutData, setAboutData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // Backend API URL
+  const API_URL = "https://bakery-api-jxwt.onrender.com/api/about";
+  const IMAGE_BASE_URL = "https://bakery-api-jxwt.onrender.com/uploads/";
+
+  useEffect(() => {
+    const fetchAboutData = async () => {
+      try {
+        const res = await axios.get(API_URL);
+        if (res.data.success) {
+          setAboutData(res.data.data);
+        }
+      } catch (error) {
+        console.error("Error fetching about data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAboutData();
+  }, []);
+
+  if (loading) {
+    return <div style={{ textAlign: "center", padding: "100px 20px" }}>Loading our story...</div>;
+  }
+
+  // Safe fallback agar data fetch na ho
+  const data = aboutData || {};
+
+  
+  const getOwnerImage = (imageName) => {
+    
+    if (!imageName || imageName === "Kirti Jain.jpg") {
+      return "/Kirti Jain.jpg";
+    }
+    
+   
+    if (imageName.startsWith("uploads/") || imageName.startsWith("uploads\\")) {
+          return `https://bakery-api-jxwt.onrender.com/${imageName}`;
+    }
+
+    
+    return `https://bakery-api-jxwt.onrender.com/uploads/about/${imageName}`;
+  };
+
+  
+  const getWhatsAppLink = (number) => {
+    if (!number) return "#";
+    if (number.includes("wa.me")) return number;
+    return `https://wa.me/${number.replace(/[^0-9]/g, "")}`;
+  };
+
   return (
     <div className="about-page">
       {/* Hero Header */}
@@ -74,18 +129,11 @@ const About = () => {
         >
           <h2>Our Baking Journey</h2>
 
-          <p>
-            Welcome to <strong>The Kirti Bakers</strong> Founded with a deep
-            passion for sweet celebrations, we pride ourselves on baking fresh,
-            delicious, and beautifully crafted cakes every single day.
-          </p>
+          {/* DYNAMIC PARAGRAPH 1 */}
+          <p>{data.journeyParagraph1}</p>
 
-          <p>
-            From rich chocolate truffle cakes to elegant multi-tiered wedding
-            cakes, we use only premium quality ingredients to ensure every bite
-            is pure bliss. Whether it's a birthday, anniversary, or a simple
-            craving, we are here to make your sweet moments even more special!
-          </p>
+          {/* DYNAMIC PARAGRAPH 2 */}
+          <p>{data.journeyParagraph2}</p>
         </motion.div>
       </motion.section>
 
@@ -115,31 +163,27 @@ const About = () => {
             }}
             transition={{ duration: 0.3 }}
           >
+            {/* DYNAMIC OWNER IMAGE */}
             <motion.img
-              src="Kirti Jain.jpg"
+              src={getOwnerImage(data.ownerImage)}
               alt="Owner - Kirti Bakers"
               whileHover={{ scale: 1.08 }}
               transition={{ duration: 0.3 }}
             />
           </motion.div>
 
-          {/* No animation here */}
           <div className="owner-info">
+            {/* FIXED NAME & TITLE */}
             <h3>Kirti Jain</h3>
+            <span className="owner-title">Head Baker & Founder</span>
 
-            <span className="owner-title">
-              Head Baker & Founder
-            </span>
+            {/* DYNAMIC OWNER BIO */}
+            <p>{data.ownerBio}</p>
 
-            <p>
-              "Baking is an art where recipes are transformed into happiness.
-              At Kirti Bakers, my mission is simple—to deliver uncompromising
-              fresh taste and joyful designs to every doorstep."
-            </p>
-
+            {/* DYNAMIC SOCIAL LINKS */}
             <div className="owner-socials">
               <a
-                href="https://www.instagram.com/shree_arihant_bakers"
+                href={data.instagramUrl || "#"}
                 target="_blank"
                 rel="noreferrer"
                 className="social-btn insta"
@@ -149,7 +193,7 @@ const About = () => {
               </a>
 
               <a
-                href="https://wa.me/+919529054300"
+                href={getWhatsAppLink(data.whatsappNumber)}
                 target="_blank"
                 rel="noreferrer"
                 className="social-btn wa"
@@ -159,7 +203,7 @@ const About = () => {
               </a>
 
               <a
-                href="tel:+919529054300"
+                href={`tel:${data.phoneNumber ? data.phoneNumber.replace(/[^0-9+]/g, "") : ""}`}
                 className="social-btn call"
               >
                 <i className="fa-solid fa-phone"></i>
@@ -170,7 +214,7 @@ const About = () => {
         </motion.div>
       </section>
 
-      {/* Why Choose Us Features */}
+      {/* Why Choose Us Features (STATIC - AS REQUESTED) */}
       <motion.section
         className="about-section features-grid"
         variants={stagger}
@@ -197,13 +241,8 @@ const About = () => {
               scale: 1.2,
             }}
           />
-
           <h4>100% Fresh Ingredients</h4>
-
-          <p>
-            We source pure butter, premium cocoa, and fresh fruits for all our
-            bakes.
-          </p>
+          <p>We source pure butter, premium cocoa, and fresh fruits for all our bakes.</p>
         </motion.div>
 
         <motion.div
@@ -225,13 +264,8 @@ const About = () => {
               scale: 1.2,
             }}
           />
-
           <h4>Custom Designs</h4>
-
-          <p>
-            Got a specific design in mind? We customize cakes to match your
-            dream vision.
-          </p>
+          <p>Got a specific design in mind? We customize cakes to match your dream vision.</p>
         </motion.div>
 
         <motion.div
@@ -253,12 +287,8 @@ const About = () => {
               scale: 1.2,
             }}
           />
-
           <h4>Safe & On-Time Delivery</h4>
-
-          <p>
-            Carefully packed and delivered fresh right when you need it.
-          </p>
+          <p>Carefully packed and delivered fresh right when you need it.</p>
         </motion.div>
       </motion.section>
     </div>

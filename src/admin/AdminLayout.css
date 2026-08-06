@@ -1,0 +1,266 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F4F7FE;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 250px;
+  background-color: #ffffff;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 100;
+}
+
+.sidebar-brand {
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.sidebar-brand h2 {
+  color: #4A2E1B;
+  font-size: 1.6rem;
+}
+
+.sidebar-brand h2 span {
+  color: #C89B3C;
+}
+
+.badge {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.sidebar-nav {
+  padding: 20px 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: #555;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-item i {
+  width: 20px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.nav-item:hover {
+  background: #f8f9fa;
+  color: #C89B3C;
+}
+
+.nav-item.active {
+  background: #4A2E1B;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(74, 46, 27, 0.2);
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid #eee;
+}
+
+.logout-btn {
+  width: 100%;
+  background: transparent;
+  border: 1.5px solid #ff4d4f;
+  color: #ff4d4f;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+/* Main Content */
+.admin-main {
+  flex: 1;
+  margin-left: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header {
+  background: #fff;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+
+.admin-header h3 {
+  color: #4A2E1B;
+  font-size: 1.2rem;
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-name {
+  font-weight: 600;
+  color: #555;
+}
+
+.admin-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f0f2f5;
+  color: #4A2E1B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.admin-content-area {
+  padding: 30px;
+  flex: 1;
+}
+
+/* ========================= */
+/* Mobile Responsive Sidebar */
+/* ========================= */
+
+.menu-btn{
+    display:none;
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:8px;
+    background:#4A2E1B;
+    color:#fff;
+    cursor:pointer;
+    font-size:18px;
+    margin-right:15px;
+}
+
+.close-sidebar{
+    display:none;
+}
+
+.sidebar-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:99;
+}
+
+/* ========================= */
+
+@media(max-width:992px){
+
+.admin-sidebar{
+    transform:translateX(-100%);
+    transition:.35s;
+    z-index:101;
+}
+
+.admin-sidebar.show{
+    transform:translateX(0);
+}
+
+.admin-main{
+    margin-left:0;
+    width:100%;
+}
+
+.menu-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.close-sidebar{
+    position:absolute;
+    right:15px;
+    top:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:35px;
+    height:35px;
+    border:none;
+    background:#f5f5f5;
+    border-radius:50%;
+    cursor:pointer;
+    color:#4A2E1B;
+    font-size:20px;
+}
+
+.admin-header{
+    padding:15px;
+}
+
+.header-title h3{
+    font-size:18px;
+}
+
+.admin-name{
+    display:none;
+}
+
+.admin-content-area{
+    padding:15px;
+}
+
+}
+
+/* ========================= */
+
+@media(max-width:576px){
+
+.admin-sidebar{
+    width:280px;
+}
+
+.admin-avatar{
+    width:35px;
+    height:35px;
+}
+
+.header-title h3{ 
+    font-size:16px;
+}
+
+}

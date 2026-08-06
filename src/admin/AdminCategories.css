@@ -1,0 +1,174 @@
+.admin-categories-container {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+}
+
+/* Modal Specific Adjustments for Categories */
+.category-modal {
+  max-width: 450px !important; /* Smaller modal for single input */
+}
+
+.icon-btn.success {
+  color: #2e7d32;
+}
+
+.icon-btn.success:hover {
+  background: #e8f5e9;
+}
+
+/* ==========================================
+   Admin Categories Responsive
+========================================== */
+
+@media (max-width:992px){
+
+    .admin-categories-container{
+        padding:20px;
+    }
+
+    .admin-page-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .admin-page-header h2{
+        font-size:24px;
+    }
+
+    .add-primary-btn{
+        width:100%;
+        justify-content:center;
+    }
+
+    .category-modal{
+        width:95%;
+        max-width:500px !important;
+    }
+
+}
+
+/* ========================================== */
+
+@media (max-width:768px){
+
+    .admin-categories-container{
+        padding:15px;
+        border-radius:10px;
+    }
+
+    .admin-page-header{
+        margin-bottom:20px;
+    }
+
+    .admin-page-header h2{
+        font-size:21px;
+    }
+
+    .add-primary-btn{
+        width:100%;
+        padding:12px;
+        font-size:15px;
+    }
+
+    .admin-table-wrapper{
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+    }
+
+    .admin-table{
+        min-width:600px;
+    }
+
+    .admin-table th,
+    .admin-table td{
+        white-space:nowrap;
+        padding:12px;
+        font-size:14px;
+    }
+
+    .table-actions{
+        justify-content:center;
+    }
+
+    .status-badge{
+        font-size:12px;
+        padding:5px 10px;
+    }
+
+    .admin-modal-overlay{
+        padding:15px;
+        align-items:flex-start;
+        overflow-y:auto;
+    }
+
+    .category-modal{
+        width:100%;
+        max-width:100% !important;
+        margin:20px 0;
+        padding:18px;
+        border-radius:10px;
+    }
+
+    .modal-header h3{
+        font-size:20px;
+    }
+
+    .admin-form input{
+        font-size:15px;
+        padding:12px;
+    }
+
+    .modal-footer{
+        flex-direction:column-reverse;
+        gap:12px;
+    }
+
+    .cancel-btn,
+    .save-btn{
+        width:100%;
+    }
+
+}
+
+/* ========================================== */
+
+@media (max-width:480px){
+
+    .admin-categories-container{
+        padding:12px;
+    }
+
+    .admin-page-header h2{
+        font-size:18px;
+    }
+
+    .admin-table{
+        min-width:520px;
+    }
+
+    .admin-table th,
+    .admin-table td{
+        font-size:13px;
+        padding:10px;
+    }
+
+    .category-modal{
+        padding:15px;
+    }
+
+    .modal-header h3{
+        font-size:18px;
+    }
+
+    .admin-form input{
+        font-size:14px;
+    }
+
+    .add-primary-btn{
+        font-size:14px;
+    }
+
+}

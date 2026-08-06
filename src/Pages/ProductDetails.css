@@ -1,0 +1,219 @@
+.product-details-container {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+.details-image-section {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(74, 46, 27, 0.08);
+}
+
+.main-cake-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.details-info-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.category-badge {
+  background: rgba(200, 155, 60, 0.15);
+  color: var(--secondary-gold);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cake-title {
+  font-size: 2.5rem;
+  color: var(--primary-brown);
+  line-height: 1.2;
+}
+
+.cake-price {
+  font-size: 2rem;
+  color: var(--secondary-gold);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.cake-description {
+  color: #555;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.cake-flavour {
+  color: var(--primary-brown);
+  font-size: 1rem;
+}
+
+/* Weight Selection Buttons */
+.weight-selection h3 {
+  font-size: 1rem;
+  color: var(--primary-brown);
+  margin-bottom: 10px;
+}
+
+.weight-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.weight-btn {
+  background: var(--bg-cream);
+  border: 2px solid #e0e0e0;
+  color: var(--primary-brown);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.weight-btn.active, .weight-btn:hover {
+  border-color: var(--secondary-gold);
+  background: var(--secondary-gold);
+  color: #fff;
+}
+
+/* Custom Message Input */
+.custom-message-input {
+  margin-top: 10px;
+}
+
+.custom-message-input label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-brown);
+  margin-bottom: 8px;
+}
+
+.custom-message-input input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.custom-message-input input:focus {
+  border-color: var(--secondary-gold);
+}
+
+/* WhatsApp Button */
+.whatsapp-order-btn {
+  margin-top: 25px;
+  background-color: var(--whatsapp-green);
+  color: #fff;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-order-btn:hover {
+  background-color: #1eb856;
+  transform: translateY(-2px);
+}
+/* Image Slider Styles */
+.image-slider-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--primary-brown);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.slider-arrow:hover {
+  background: var(--secondary-gold);
+  color: #fff;
+}
+
+.slider-arrow.left {
+  left: 15px;
+}
+
+.slider-arrow.right {
+  right: 15px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.slider-dots .dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.slider-dots .dot.active {
+  background: var(--secondary-gold);
+  transform: scale(1.2);
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+  .product-details-container {
+    flex-direction: column;
+    gap: 30px;
+    margin: 40px auto;
+  }
+}

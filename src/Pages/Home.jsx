@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ProductCard from "../Component/ProductCard";
@@ -11,41 +12,6 @@ const heroImages = [
   "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200",
 ];
 
-const dummyProducts = [
-  {
-    _id: "1",
-    name: "Chocolate Truffle",
-    price: 799,
-    weight: "1 KG",
-    image:
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500",
-  },
-  {
-    _id: "2",
-    name: "Red Velvet Delight",
-    price: 899,
-    weight: "1 KG",
-    image:
-      "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=500",
-  },
-  {
-    _id: "3",
-    name: "Classic Pineapple",
-    price: 599,
-    weight: "1 KG",
-    image:
-      "https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=500",
-  },
-  {
-    _id: "4",
-    name: "Butterscotch Crunch",
-    price: 699,
-    weight: "1 KG",
-    image:
-      "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500",
-  },
-];
-
 const container = {
   hidden: {},
   show: {
@@ -56,10 +22,7 @@ const container = {
 };
 
 const item = {
-  hidden: {
-    opacity: 0,
-    y: 40,
-  },
+  hidden: { opacity: 0, y: 40 },
   show: {
     opacity: 1,
     y: 0,
@@ -72,11 +35,28 @@ const item = {
 
 const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [featuredCakes, setFeaturedCakes] = useState([]); // Real data state
 
   useEffect(() => {
+    // Hero Banner Slider Timer
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroImages.length);
     }, 4000);
+
+    // Fetch Home Data using Axios
+    const fetchHomeData = async () => {
+      try {
+        const response = await axios.get("https://bakery-api-jxwt.onrender.com/api/public/home");
+        if (response.data.success) {
+          // Setting the featured cakes array from backend response
+          setFeaturedCakes(response.data.data.featuredCakes);
+        }
+      } catch (err) {
+        console.error("Error fetching home data:", err);
+      }
+    };
+
+    fetchHomeData();
 
     return () => clearInterval(timer);
   }, []);
@@ -88,15 +68,13 @@ const Home = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.7 }}
     >
-      {/* HERO */}
-
+      {/* HERO SECTION */}
       <section className="hero-section">
         {heroImages.map((img, index) => (
           <motion.div
             key={index}
-            className={`hero-slide ${
-              index === currentSlide ? "active" : ""
-            }`}
+            className={`hero-slide ${index === currentSlide ? "active" : ""
+              }`}
             style={{
               backgroundImage: `linear-gradient(rgba(74,46,27,.45),rgba(74,46,27,.45)),url(${img})`,
             }}
@@ -118,9 +96,7 @@ const Home = () => {
         >
           <motion.h1
             variants={item}
-            animate={{
-              y: [0, -8, 0],
-            }}
+            animate={{ y: [0, -8, 0] }}
             transition={{
               y: {
                 repeat: Infinity,
@@ -144,9 +120,7 @@ const Home = () => {
                 y: -4,
                 boxShadow: "0px 12px 30px rgba(0,0,0,.25)",
               }}
-              whileTap={{
-                scale: 0.95,
-              }}
+              whileTap={{ scale: 0.95 }}
             >
               <Link className="hero-btn" to="/cakes">
                 Explore All Cakes
@@ -156,42 +130,20 @@ const Home = () => {
         </motion.div>
       </section>
 
-      {/* PRODUCTS */}
-
+      {/* PRODUCTS SECTION */}
       <motion.section
         className="section-container"
-        initial={{
-          opacity: 0,
-          y: 70,
-        }}
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-        viewport={{
-          once: true,
-          amount: 0.2,
-        }}
-        transition={{
-          duration: 0.8,
-        }}
+        initial={{ opacity: 0, y: 70 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
       >
         <motion.h2
           className="section-title"
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.6,
-          }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
         >
           Our Best Cake Designs
         </motion.h2>
@@ -201,23 +153,26 @@ const Home = () => {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{
-            once: true,
-          }}
+          viewport={{ once: true }}
         >
-          {dummyProducts.map((product) => (
-            <motion.div
-              key={product._id}
-              variants={item}
-              
-              transition={{
-                type: "spring",
-                stiffness: 220,
-              }}
-            >
-              <ProductCard product={product} />
-            </motion.div>
-          ))}
+          {featuredCakes.length > 0 ? (
+            featuredCakes.map((product) => (
+              <motion.div
+                key={product._id}
+                variants={item}
+                transition={{
+                  type: "spring",
+                  stiffness: 220,
+                }}
+              >
+                <ProductCard product={product} />
+              </motion.div>
+            ))
+          ) : (
+            <p style={{ textAlign: 'center', width: '100%', color: '#666', gridColumn: '1/-1' }}>
+              Fresh cakes are baking...
+            </p>
+          )}
         </motion.div>
       </motion.section>
     </motion.div>
